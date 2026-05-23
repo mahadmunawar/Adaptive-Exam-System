@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.14)
+project(ExamUI)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# ── Build FTXUI from the cloned subdir ──────────────────────
+add_subdirectory(FTXUI)
+
+# ── Your exam source files ───────────────────────────────────
+# Drop all your .cpp and .h files in the same folder as this
+# CMakeLists.txt, then list them here.
+add_executable(ExamUI
+    main_ui.cpp
+    ExamManager.cpp
+    ReviewCLL.cpp
+    PracticeManager.cpp
+    submission.cpp
+    # ExamSystem.cpp is #included directly in main_ui.cpp — do NOT list it here
+)
+
+target_include_directories(ExamUI PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    FTXUI/include
+)
+
+target_link_libraries(ExamUI PRIVATE
+    ftxui::screen
+    ftxui::dom
+    ftxui::component
+)
+
+# Windows: keep a console window so the TUI renders
+if(WIN32)
+    target_link_options(ExamUI PRIVATE -mconsole)
+endif()

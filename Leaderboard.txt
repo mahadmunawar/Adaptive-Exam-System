@@ -1,0 +1,8 @@
+Stranger|24I-001|80|B
+Mahad Munawar|24I0065|66.6667|D
+XYZ|123|66.6667|D
+Mahad Munawar|24I0065|60|D
+mahad
+|24I0065
+|33.3333|F
+XYZ|1234|0|F
